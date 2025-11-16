@@ -6,7 +6,7 @@ export const AppDataSource = new DataSource({
   port: 5432,
   username: 'postgres',
   password: '12042002',
-  database: 'nestjs_auth_db',
+  database: 'nestjs_db',
   entities: ['src/**/*.entity.ts'],
   migrations: ['src/migrations/*{.ts,.js}'],
   synchronize: false, // IMPORTANTE: false en producción

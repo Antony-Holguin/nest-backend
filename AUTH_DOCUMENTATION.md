@@ -137,7 +137,7 @@ DATABASE_HOST=localhost
 DATABASE_PORT=5432
 DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=tu_contraseña
-DATABASE_NAME=nestjs_auth_db
+DATABASE_NAME=nestjs_db
 
 # JWT
 JWT_SECRET=tu-clave-secreta-super-segura-cambia-esto-en-produccion

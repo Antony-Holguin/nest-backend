@@ -25,7 +25,7 @@ import { CountryModule } from './country/country.module';
       port: 5432,
       username: 'postgres',
       password: '12042002',
-      database: 'nestjs_auth_db',
+      database: 'nestjs_db',
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: false,
     }),
