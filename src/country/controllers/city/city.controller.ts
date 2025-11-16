@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { CityService } from '../../city/city.service/city.service';
 import { City } from 'src/country/entities/city.entity';
 import { CreateCityDto } from 'src/country/dto/create-city-dto';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+import { UpdateCityDto } from 'src/country/dto/update-city-dto';
 
 @Controller('city')
 @UseGuards(JwtAuthGuard)
@@ -15,6 +16,11 @@ export class CityController {
         return await this.cityService.findAll();
     }
 
+    @Get(':id')
+    async findOne(@Param('id',ParseIntPipe) id:number):Promise<City>{
+        return await this.cityService.findOne(id);
+    }
+
     @Post()
     async create(@Body() city:CreateCityDto, @Req() req:any){
         //console.log('aaa')
@@ -22,5 +28,10 @@ export class CityController {
         const created_by_id = req.user.id;
         //console.log(userId,countryId)
         return await this.cityService.create(city,created_by_id);
+    }
+
+    @Put(':id')
+    async update(@Param('id',ParseIntPipe) id:number, @Body() updateCityDto:UpdateCityDto):Promise<City>{
+        return await this.cityService.update(id,updateCityDto);
     }
 }
