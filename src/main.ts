@@ -2,9 +2,28 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { useContainer } from 'class-validator';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  /**
+   * IMPORTANTE: Configurar class-validator para usar el contenedor de NestJS
+   * Esto permite que los validadores personalizados (como EntityExistsConstraint)
+   * puedan usar inyección de dependencias.
+   *
+   * Sin esto, DataSource no se inyectaría y obtendríamos:
+   * "Cannot read properties of undefined (reading 'getRepository')"
+   */
+  useContainer(app.select(AppModule), { fallbackOnErrors: true });
+
+  // Configuración de CORS
+  app.enableCors({
+    origin: process.env.CORS_ORIGIN?.split(',') || '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    credentials: true,
+    allowedHeaders: 'Content-Type, Accept, Authorization',
+  });
 
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,

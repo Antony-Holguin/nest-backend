@@ -8,6 +8,9 @@ import { AuthModule } from './auth/auth.module';
 import { RolesModule } from './roles/roles.module';
 import { PermissionsModule } from './permissions/permissions.module';
 import { CountryModule } from './country/country.module';
+import { CategoriesModule } from './categories/categories.module';
+import { PropertiesModule } from './properties/properties.module';
+import { CommonModule } from './common/common.module';
 
 @Module({
   imports: [
@@ -15,6 +18,7 @@ import { CountryModule } from './country/country.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
+    CommonModule, // Módulo global con validadores personalizados
     PostsModule,
     AuthModule,
     RolesModule,
@@ -30,6 +34,9 @@ import { CountryModule } from './country/country.module';
       synchronize: false,
     }),
     CountryModule,
+    //PropertiesModule,
+    CategoriesModule,
+    PropertiesModule,
     /**     
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
