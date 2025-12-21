@@ -38,7 +38,8 @@ export class CountryController {
   }
 
   @Delete(':id')
-  async remove(@Param('id') id: string) {
+  async remove(@Param('id', ParseIntPipe) id: number) {
+
     return await this.countryService.remove(+id);
   }
 

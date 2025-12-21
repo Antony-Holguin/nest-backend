@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { CityService } from '../../city/city.service/city.service';
 import { City } from 'src/country/entities/city.entity';
 import { CreateCityDto } from 'src/country/dto/create-city-dto';
@@ -28,6 +28,11 @@ export class CityController {
         const created_by_id = req.user.id;
         //console.log(userId,countryId)
         return await this.cityService.create(city,created_by_id);
+    }
+
+    @Delete(':id')
+    async delete(@Param('id',ParseIntPipe) id:number):Promise<City>{
+        return await this.cityService.delete(id);
     }
 
     @Put(':id')

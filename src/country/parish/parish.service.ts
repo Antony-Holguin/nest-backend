@@ -50,4 +50,10 @@ export class ParishService {
         Object.assign(parish,updateParishDto)
         return await this.parroquishRepository.save(parish);
     }
+
+    async delete(id:number){
+        const parish = await this.findOne(id);
+        parish.active = false;
+        return await this.parroquishRepository.save(parish);
+    }
 }

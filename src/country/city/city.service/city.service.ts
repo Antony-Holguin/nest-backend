@@ -50,6 +50,12 @@ export class CityService {
        return await this.cityRepository.save(city);
     }
 
+    async delete(id:number){
+        const city = await this.findOne(id);
+        city.active = false;
+        return await this.cityRepository.save(city);
+    }
+
    
 
 }

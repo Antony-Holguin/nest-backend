@@ -59,8 +59,12 @@ export class CountryService {
     //return await this.postRepository.save(post);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} country`;
+  async remove(id: number): Promise<Country> {
+    //Just set active to false
+    const country = await this.findOne(id);
+    country.active = false;
+    return await this.countryRepository.save(country);
+
   }
 
   async toggleStatus(id: number): Promise<Country> {
@@ -69,10 +73,73 @@ export class CountryService {
     return await this.countryRepository.save(country);
   }
   async findAllTree() {
+    /** 
     const countries = await this.countryRepository.find({
       where: { active: true },
       relations: ['cities', 'cities.parishes'],
     });
+    **/
+   //Ejemplo de como quedaria
+   /**
+ * Resultado esperado:
+ * 
+ * [
+ *   {
+ *     id: 1,
+ *     name: 'Ecuador',
+ *     active: true,
+ *     cities: [
+ *       {
+ *         id: 1,
+ *         name: 'Quito',
+ *         active: true,
+ *         parishes: [
+ *           { id: 1, name: 'La Mariscal', active: true },
+ *           { id: 2, name: 'Iñaquito', active: true },
+ *           { id: 3, name: 'Kennedy', active: true }
+ *         ]
+ *       },
+ *       {
+ *         id: 2,
+ *         name: 'Guayaquil',
+ *         active: true,
+ *         parishes: [
+ *           { id: 4, name: 'Urdesa', active: true },
+ *           { id: 5, name: 'Centro', active: true }
+ *         ]
+ *       }
+ *       // No incluye ciudades con active: false
+ *     ]
+ *   },
+ *   {
+ *     id: 2,
+ *     name: 'Colombia',
+ *     active: true,
+ *     cities: [
+ *       {
+ *         id: 6,
+ *         name: 'Bogotá',
+ *         active: true,
+ *         parishes: []  // Si no tiene parroquias activas, array vacío
+ *       }
+ *     ]
+ *   }
+ *   // No incluye países con active: false
+ * ]
+ * 
+ * Notas:
+ * - Solo trae países activos (active = true)
+ * - Solo trae ciudades activas de esos países
+ * - Solo trae parroquias activas de esas ciudades
+ * - Las relaciones son anidadas: country -> cities -> parishes
+ * - Si una ciudad no tiene parroquias activas, cities.parishes será un array vacío []
+ * - Si un país no tiene ciudades activas, cities será un array vacío []
+ */
+   const countries = await this.countryRepository.createQueryBuilder('country')
+      .leftJoinAndSelect('country.cities', 'city', 'city.active = :active', { active: true })
+      .leftJoinAndSelect('city.parishes', 'parish', 'parish.active = :active', { active: true })
+      .where('country.active = :active', { active: true })
+      .getMany();
 
     return countries.map((country) => ({
       key: String(country.id),
@@ -90,6 +157,7 @@ export class CountryService {
         children: city.parishes.map((parish) => ({
           key: `${country.id}-${city.id}-${parish.id}`,
           data: {
+            parishId: parish.id,
             name: parish.name,
             type: 'Parish',
           },

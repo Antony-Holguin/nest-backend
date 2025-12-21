@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { ParishService } from '../parish/parish.service';
 import { Parroquish } from '../entities/parroquish.entity';
@@ -34,6 +34,11 @@ export class ParishController {
         
         return await this.parishService.update(id,updateParishDto);
 
+    }
+
+    @Delete(':id')
+    async delete(@Param('id',ParseIntPipe) id:number):Promise<Parroquish>{
+        return await this.parishService.delete(id);
     }
     
 }
