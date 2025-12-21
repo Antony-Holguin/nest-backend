@@ -27,13 +27,24 @@ export class PropertiesService {
   async findAll():Promise<Property[]>{
     return await this.propertyRepository.find({
       where:{
-        active:true
-      }
+        active:true,
+      },
+      relations:['category'],
     });
   }
 
   async findOne(id: number) {
     return await this.propertyRepository.findOneBy({id});
+  }
+
+async findOneWithRelations():Promise<Property[] | null>{
+  //return "Hola";
+    return await this.propertyRepository.find({
+      where:{
+        active:true,
+      },
+      relations:['category'],
+    });
   }
 
   update(id: number, updatePropertyDto: UpdatePropertyDto) {

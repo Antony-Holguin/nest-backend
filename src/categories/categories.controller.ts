@@ -32,7 +32,7 @@ export class CategoriesController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id:number) {
+  remove(@Param('id',ParseIntPipe) id:number) {
    // return this.categoriesService.remove(+id);
   }
 }

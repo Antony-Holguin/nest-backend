@@ -26,6 +26,12 @@ export class PropertiesController {
     return await this.propertiesService.findOne(id);
   }
 
+  @Get('with-relations')
+  async findWithRelations() {
+    //return "Hola";
+    return await this.propertiesService.findOneWithRelations();
+  }
+
   @Patch(':id')
   update(@Param('id') id: string, @Body() updatePropertyDto: UpdatePropertyDto) {
     return this.propertiesService.update(+id, updatePropertyDto);

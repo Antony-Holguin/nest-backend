@@ -78,8 +78,10 @@ export class Property {
     @Column({name:'parrish_id',type:'int', nullable:false})
     stateId!: number; //parrish
 
-    @ManyToOne(()=>Category,{nullable:false})
+    //Aplicar lo mismo con las demas relaciones
+    @ManyToOne(()=>Category,(category)=>category.properties,{nullable:false})
     @JoinColumn({name:'category_id'})
+    category!: Category;
     @Column({name:'category_id',nullable:false})
     categoryId!: number;
 

@@ -5,7 +5,7 @@ import { Parroquish } from '../entities/parroquish.entity';
 import { CreateParrishDto } from '../dto/parish/create-parrish.dto';
 import { UpdateParrishDto } from '../dto/parish/update-parrish.dto';
 
-@Controller('parish')
+@Controller('parishes')
 @UseGuards(JwtAuthGuard) // Proteger todas las rutas, si quiero solo una, ponerla en el metodo del controlador
 export class ParishController {
 

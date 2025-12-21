@@ -5,35 +5,36 @@ import { City } from "./city.entity";
 @Entity('parishes')
 export class Parroquish {
     @PrimaryGeneratedColumn()
-    id!:number;
+    id!: number;
 
     @Column()
-    name!:string;
+    name!: string;
 
     //Relations | Primer argumento=Funcion flecha con nombre de entidad relacionada
     //            Segundo argumento=Objecto para saber si es nullable o no
-    @ManyToOne(()=>User,{nullable:false})
+    @ManyToOne(() => User, { nullable: false })
     //Nombre del campo asociado
-    @JoinColumn({name:'created_by_id'})
-    
-    @Column({name:'created_by_id'})
-    createdById!:number;
+    @JoinColumn({ name: 'created_by_id' })
 
-    @ManyToOne(()=>City, {nullable:false})
-    @JoinColumn({name:'city_id'})
+    @Column({ name: 'created_by_id' })
+    createdById!: number;
 
-    @Column({name:'city_id'})
-    cityId!:number;
+    @ManyToOne(() => City, (city) => city.parishes, { nullable: false })
+    @JoinColumn({ name: 'city_id' })
+    city!: City;
+
+    @Column({ name: 'city_id' })
+    cityId!: number;
 
 
 
     @CreateDateColumn()
-    createdAt!:Date;
+    createdAt!: Date;
 
     @UpdateDateColumn()
-    updatedAt!:Date;
+    updatedAt!: Date;
 
-    @Column({default:true})
-    active!:boolean;
+    @Column({ default: true })
+    active!: boolean;
 }
 
